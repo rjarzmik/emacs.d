@@ -13,6 +13,7 @@
 (load "lang/plantuml")
 (load "lang/python")
 (load "lang/rust")
+(load "lang/shells")
 (load "lang/tree-sitter")
 (load "lang/xml")
 
