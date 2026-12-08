@@ -3,6 +3,11 @@
 
 (require 'highlight-beyond-fill-column)
 
+(use-package c-ts-mode
+  :ensure nil
+  :custom (c-ts-indent-offset 4)
+  :hook (c-ts-mode . (lambda () (setq-local indent-tabs-mode nil))))
+
 (defun my-default-c-mode-hook ()
   "My default setup for C mode"
   (c-set-style "linux")
@@ -23,21 +28,6 @@
   (define-key c++-mode-map "\M-*" 'my-pop-tag-mark)
   (highlight-changes-mode t))
 (add-hook 'c-mode-common-hook 'my-common-c-mode-hook)
-
-(c-add-style
- "rjk-c++-style"
- '("gnu" (c-basic-offset . 4)
-   (indent-tabs-mode . nil) ; use spaces, never tabs
-   (c-comment-only-line-offset 0 . 0)
-   (c-offsets-alist
-    .
-    ((label . 0) (innamespace . -) (namespace-open . 0) (namespace-close . 0))))
- nil)
-
-(defun my-common-c++-mode-hook ()
-  "My default setup for C and C++ mode"
-  (c-set-style "rjk-c++-style"))
-(add-hook 'c++-mode-hook 'my-common-c++-mode-hook)
 
 (defun linux-c-mode ()
   "C mode with adjusted defaults for use with the Linux kernel."
